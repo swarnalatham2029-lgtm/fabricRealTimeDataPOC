@@ -1,0 +1,43 @@
+{
+  "sources": [
+    {
+      "id": "6e327d7b-a1f9-4ff3-84d7-c2398591880a",
+      "name": "stock",
+      "type": "SampleData",
+      "properties": {
+        "type": "StockMarket"
+      }
+    }
+  ],
+  "destinations": [
+    {
+      "id": "a92fa123-a83c-4da1-a1b5-6ffc43c68a00",
+      "name": "22bf744e-2661-445b-80d1-86c19a337597",
+      "type": "Eventhouse",
+      "properties": {
+        "dataIngestionMode": "DirectIngestion",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemId": "892dfd2d-a914-b19b-4078-d1aaae9d91ab",
+        "tableName": "stock",
+        "connectionName": "stock-data_rtl_eventhouse-stock",
+        "mappingRuleName": "stock_mapping"
+      },
+      "inputNodes": [
+        {
+          "name": "stock-data-stream"
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "id": "098523c4-d1e2-4510-9dce-a6afbcc4ec2f",
+      "name": "stock-data-stream",
+      "type": "DefaultStream",
+      "properties": {},
+      "inputNodes": []
+    }
+  ],
+  "operators": [],
+  "compatibilityLevel": "1.0"
+}

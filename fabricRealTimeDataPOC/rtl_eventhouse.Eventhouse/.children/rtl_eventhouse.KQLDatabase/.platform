@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "KQLDatabase",
+    "displayName": "rtl_eventhouse",
+    "description": "rtl_eventhouse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "892dfd2d-a914-b19b-4078-d1aaae9d91ab"
+  }
+}

@@ -1,0 +1,154 @@
+[
+  {
+    "uniqueIdentifier": "f4a07478-5136-4de0-b60a-7a5bdd671b4b",
+    "payload": {
+      "name": "Stock Dashboard",
+      "type": "kqlQueries"
+    },
+    "type": "container-v1"
+  },
+  {
+    "uniqueIdentifier": "26acdc50-5893-44b9-9634-d2995d85fd2d",
+    "payload": {
+      "name": "rtl_eventhouse event",
+      "runSettings": {
+        "executionIntervalInSeconds": 300
+      },
+      "query": {
+        "queryString": "stock\n | where [\"time\"] > ago(5m)\n | summarize avgPrice = avg(todecimal(bidPrice)) by symbol\n | project symbol, avgPrice"
+      },
+      "eventhouseItem": {
+        "itemId": "892dfd2d-a914-b19b-4078-d1aaae9d91ab",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemType": "KustoDatabase"
+      },
+      "queryParameters": [],
+      "metadata": {
+        "workspaceId": "f18dbbe1-b9d0-472d-89e7-405de743d4cb",
+        "measureName": "avgPrice",
+        "dashboardId": "94586edf-7dd6-41e7-afe4-fe65585999cb",
+        "visualId": "2b498cb9-90f2-4965-87e2-59995bd0552b"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "f4a07478-5136-4de0-b60a-7a5bdd671b4b"
+      }
+    },
+    "type": "kqlSource-v1"
+  },
+  {
+    "uniqueIdentifier": "d307eb03-e82e-445a-8afc-60083d8a18e2",
+    "payload": {
+      "name": "rtl_eventhouse event",
+      "parentContainer": {
+        "targetUniqueIdentifier": "f4a07478-5136-4de0-b60a-7a5bdd671b4b"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"templateId\":\"SourceEvent\",\"templateVersion\":\"1.1\",\"steps\":[{\"name\":\"SourceEventStep\",\"id\":\"3cfe75b2-39dd-4776-a8d8-f8f80494c13b\",\"rows\":[{\"name\":\"SourceSelector\",\"kind\":\"SourceReference\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"26acdc50-5893-44b9-9634-d2995d85fd2d\"}]}]}]}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "e59e2eb5-363c-44e2-8bbf-fb1a764f8e0c",
+    "payload": {
+      "name": "symbol",
+      "parentContainer": {
+        "targetUniqueIdentifier": "f4a07478-5136-4de0-b60a-7a5bdd671b4b"
+      },
+      "definition": {
+        "type": "Object"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "6df016e9-84f6-4abf-9db5-52e331b5c2f0",
+    "payload": {
+      "name": "symbol",
+      "parentObject": {
+        "targetUniqueIdentifier": "e59e2eb5-363c-44e2-8bbf-fb1a764f8e0c"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "f4a07478-5136-4de0-b60a-7a5bdd671b4b"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"templateId\":\"IdentityPartAttribute\",\"templateVersion\":\"1.1\",\"steps\":[{\"name\":\"IdPartStep\",\"id\":\"2a9faf08-9265-4612-936c-cb87f14ffdf2\",\"rows\":[{\"name\":\"TypeAssertion\",\"kind\":\"TypeAssertion\",\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}]}]}]}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "6b6d01f4-8ff6-46b7-85fe-3a2d4297dafb",
+    "payload": {
+      "name": "symbol tuple",
+      "parentObject": {
+        "targetUniqueIdentifier": "e59e2eb5-363c-44e2-8bbf-fb1a764f8e0c"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "f4a07478-5136-4de0-b60a-7a5bdd671b4b"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"templateId\":\"IdentityTupleAttribute\",\"templateVersion\":\"1.1\",\"steps\":[{\"name\":\"IdStructureStep\",\"id\":\"0c7f99de-973e-400f-85f6-e5d8b8e9c819\",\"rows\":[{\"name\":\"IdPart\",\"kind\":\"IdPart\",\"arguments\":[{\"kind\":\"AttributeReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"6df016e9-84f6-4abf-9db5-52e331b5c2f0\"}],\"name\":\"idPart\"}]}]}]}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "9d0428c7-6881-4897-91fb-2d4e6de49825",
+    "payload": {
+      "name": "rtl_eventhouse event by symbol",
+      "parentObject": {
+        "targetUniqueIdentifier": "e59e2eb5-363c-44e2-8bbf-fb1a764f8e0c"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "f4a07478-5136-4de0-b60a-7a5bdd671b4b"
+      },
+      "definition": {
+        "type": "Event",
+        "instance": "{\"templateId\":\"SplitEvent\",\"templateVersion\":\"1.1\",\"steps\":[{\"name\":\"SplitEventStep\",\"id\":\"1c1cdd8c-f5b9-43cf-ba2b-8fe083c68ecf\",\"rows\":[{\"name\":\"EventSelector\",\"kind\":\"Event\",\"arguments\":[{\"kind\":\"EventReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"d307eb03-e82e-445a-8afc-60083d8a18e2\"}],\"name\":\"event\"}]},{\"name\":\"FieldIdMapping\",\"kind\":\"FieldIdMapping\",\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"symbol\"},{\"kind\":\"AttributeReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"6df016e9-84f6-4abf-9db5-52e331b5c2f0\"}],\"name\":\"idPart\"}]},{\"name\":\"SplitEventOptions\",\"kind\":\"EventOptions\",\"arguments\":[{\"name\":\"isAuthoritative\",\"type\":\"boolean\",\"value\":true}]}]}]}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "64e2e154-a636-4ba0-8f89-838a4859c2fc",
+    "payload": {
+      "name": "avgPrice",
+      "parentObject": {
+        "targetUniqueIdentifier": "e59e2eb5-363c-44e2-8bbf-fb1a764f8e0c"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "f4a07478-5136-4de0-b60a-7a5bdd671b4b"
+      },
+      "definition": {
+        "type": "Attribute",
+        "instance": "{\"templateId\":\"BasicEventAttribute\",\"templateVersion\":\"1.1\",\"steps\":[{\"name\":\"EventSelectStep\",\"id\":\"4a2ae25a-ba37-4cf5-816d-1b4470a8ae94\",\"rows\":[{\"name\":\"EventSelector\",\"kind\":\"Event\",\"arguments\":[{\"kind\":\"EventReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"9d0428c7-6881-4897-91fb-2d4e6de49825\"}],\"name\":\"event\"}]},{\"name\":\"EventFieldSelector\",\"kind\":\"EventField\",\"arguments\":[{\"name\":\"fieldName\",\"type\":\"string\",\"value\":\"avgPrice\"}]}]},{\"name\":\"EventComputeStep\",\"id\":\"1e5d6d14-250f-423d-91eb-6413a8d3832c\",\"rows\":[{\"name\":\"TypeAssertion\",\"kind\":\"TypeAssertion\",\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"Text\"},{\"name\":\"format\",\"type\":\"string\",\"value\":\"\"}]}]}]}"
+      }
+    },
+    "type": "timeSeriesView-v1"
+  },
+  {
+    "uniqueIdentifier": "e5080d9d-439c-4562-9390-87de0113cc46",
+    "payload": {
+      "name": "rtl_eventhouse alert",
+      "parentObject": {
+        "targetUniqueIdentifier": "e59e2eb5-363c-44e2-8bbf-fb1a764f8e0c"
+      },
+      "parentContainer": {
+        "targetUniqueIdentifier": "f4a07478-5136-4de0-b60a-7a5bdd671b4b"
+      },
+      "definition": {
+        "type": "Rule",
+        "instance": "{\"templateId\":\"AttributeTrigger\",\"templateVersion\":\"1.1\",\"steps\":[{\"name\":\"ScalarSelectStep\",\"id\":\"ad9cd528-c21e-4b9f-b558-8abc7d7a9d01\",\"rows\":[{\"name\":\"AttributeSelector\",\"kind\":\"Attribute\",\"arguments\":[{\"kind\":\"AttributeReference\",\"type\":\"complex\",\"arguments\":[{\"name\":\"entityId\",\"type\":\"string\",\"value\":\"64e2e154-a636-4ba0-8f89-838a4859c2fc\"}],\"name\":\"attribute\"}]}]},{\"name\":\"ScalarDetectStep\",\"id\":\"4b819500-b2c2-414e-8408-7ff2a42ee379\",\"rows\":[{\"name\":\"NumberTrends\",\"kind\":\"NumberTrendsBy\",\"arguments\":[{\"name\":\"op\",\"type\":\"string\",\"value\":\"IncreasesByAtLeast\"},{\"name\":\"offset\",\"type\":\"number\",\"value\":100.0},{\"name\":\"inPercent\",\"type\":\"boolean\",\"value\":false}]},{\"name\":\"OccurrenceOption\",\"kind\":\"EachTime\",\"arguments\":[]}]},{\"name\":\"ActStep\",\"id\":\"8dfc5c8a-55ba-4c32-964f-723a8db5d302\",\"rows\":[{\"name\":\"EmailBinding\",\"kind\":\"EmailMessage\",\"arguments\":[{\"name\":\"messageLocale\",\"type\":\"string\",\"value\":\"\"},{\"name\":\"sentTo\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"fabricuser@NSfabriclimited.onmicrosoft.com\"}]},{\"name\":\"copyTo\",\"type\":\"array\",\"values\":[]},{\"name\":\"bCCTo\",\"type\":\"array\",\"values\":[]},{\"name\":\"subject\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"Activator Trigger: New event from rtl_eventhouse alert\"}]},{\"name\":\"headline\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"New event from rtl_eventhouse alert\"}]},{\"name\":\"optionalMessage\",\"type\":\"array\",\"values\":[{\"type\":\"string\",\"value\":\"\"}]},{\"name\":\"additionalInformation\",\"type\":\"array\",\"values\":[]}]}]}]}",
+        "settings": {
+          "shouldRun": true,
+          "shouldApplyRuleOnUpdate": false
+        }
+      }
+    },
+    "type": "timeSeriesView-v1"
+  }
+]

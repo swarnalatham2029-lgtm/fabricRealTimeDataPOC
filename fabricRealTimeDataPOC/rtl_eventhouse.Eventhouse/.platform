@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Eventhouse",
+    "displayName": "rtl_eventhouse",
+    "description": "rtl_eventhouse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8c892646-f401-b6a7-4998-0b5502646d4a"
+  }
+}
